@@ -1,0 +1,175 @@
+openapi: "3.0.3"
+info:
+  title: "KMP KTOR API"
+  description: "API de Jogos e Desenvolvedoras"
+  version: "1.0.0"
+servers:
+  - url: "http://0.0.0.0:8080"
+paths:
+  /developers:
+    get:
+      summary: "Lista todas as desenvolvedoras"
+      parameters:
+        - name: name
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "OK"
+    post:
+      summary: "Cria uma desenvolvedora"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Developer"
+      responses:
+        "201":
+          description: "Criado"
+  /developers/{id}:
+    get:
+      summary: "Busca desenvolvedora por ID"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "OK"
+        "404":
+          description: "Não encontrada"
+    put:
+      summary: "Atualiza uma desenvolvedora"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Developer"
+      responses:
+        "200":
+          description: "OK"
+        "404":
+          description: "Não encontrada"
+    delete:
+      summary: "Remove uma desenvolvedora"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: "Removido"
+        "404":
+          description: "Não encontrada"
+  /games:
+    get:
+      summary: "Lista todos os jogos"
+      parameters:
+        - name: title
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: "OK"
+    post:
+      summary: "Cria um jogo"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Game"
+      responses:
+        "201":
+          description: "Criado"
+  /games/{id}:
+    get:
+      summary: "Busca jogo por ID"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: "OK"
+        "404":
+          description: "Não encontrado"
+    put:
+      summary: "Atualiza um jogo"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Game"
+      responses:
+        "200":
+          description: "OK"
+        "404":
+          description: "Não encontrado"
+    delete:
+      summary: "Remove um jogo"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: "Removido"
+        "404":
+          description: "Não encontrado"
+components:
+  schemas:
+    Developer:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Nintendo"
+        country:
+          type: string
+          example: "Japão"
+    Game:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        title:
+          type: string
+          example: "The Legend of Zelda"
+        genre:
+          type: string
+          example: "Action-Adventure"
+        developerId:
+          type: integer
+          example: 1
